@@ -34,7 +34,7 @@ export default defineConfig(({ mode }) => {
       "images/GameplayScreenshot.png",
       assetManifest,
     ),
-    backgroundImageUrl: buildAssetUrl("images/background.webp", assetManifest),
+    backgroundImageUrl: buildAssetUrl("images/bg_image.png", assetManifest),
     desktopLogoImageUrl: buildAssetUrl("images/OpenFront.webp", assetManifest),
     mobileLogoImageUrl: buildAssetUrl("images/OF.webp", assetManifest),
   };
