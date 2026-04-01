@@ -144,7 +144,7 @@ export class GameModeSelector extends LitElement {
         </div>
         <!-- Game cards grid -->
         <div
-          class="grid grid-cols-1 sm:grid-cols-[2fr_1fr] gap-4 sm:h-[min(24rem,40vh)]"
+          class="hidden grid grid-cols-1 sm:grid-cols-[2fr_1fr] gap-4 sm:h-[min(24rem,40vh)]"
         >
           <!-- Left col: main card (desktop only) -->
           ${ffa
@@ -297,6 +297,7 @@ export class GameModeSelector extends LitElement {
         @click=${() => this.validateAndJoin(lobby)}
         class="group relative w-full h-44 sm:h-full text-white uppercase rounded-2xl transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] bg-sky-950"
       >
+    
         <!-- Image clipped separately so overflow-hidden doesn't block absolute children -->
         <div
           class="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none"
@@ -312,6 +313,7 @@ export class GameModeSelector extends LitElement {
               />`
             : null}
         </div>
+      
         <!-- Top row: modifiers + timer -->
         <div
           class="absolute inset-x-2 top-2 flex items-start justify-between gap-2"
