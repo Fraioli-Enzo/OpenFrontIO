@@ -16,6 +16,7 @@ export class Footer extends LitElement {
         <div
           class="flex items-center justify-center gap-4 lg:gap-6 pt-2 w-full relative"
         >
+    <!--
           <a
             href="https://github.com/openfrontio/OpenFrontIO"
             target="_blank"
@@ -29,6 +30,8 @@ export class Footer extends LitElement {
               draggable="false"
             />
           </a>
+    -->
+    <!--
           <a
             href="https://www.reddit.com/r/OpenFront/"
             target="_blank"
@@ -46,8 +49,9 @@ export class Footer extends LitElement {
               />
             </svg>
           </a>
+      -->
           <a
-            href="https://discord.gg/openfront"
+            href="https://discord.com/channels/1155952781698531439/1155952781698531442"
             target="_blank"
             rel="noopener noreferrer"
             class="opacity-60 hover:opacity-100 hover:scale-110 transition-all"
@@ -62,6 +66,7 @@ export class Footer extends LitElement {
               />
             </svg>
           </a>
+    <!--
           <a
             href="https://openfront.wiki/Main_Page"
             target="_blank"
@@ -75,6 +80,7 @@ export class Footer extends LitElement {
               draggable="false"
             />
           </a>
+    -->
           <lang-selector
             class="absolute right-4 top-0 sm:top-[10px]"
           ></lang-selector>
@@ -82,6 +88,7 @@ export class Footer extends LitElement {
         <div
           class="text-xs mt-1 lg:mt-2 flex items-center justify-center gap-4 px-4"
         >
+    <!--
           <a
             href="/terms-of-service.html"
             data-i18n="main.terms_of_service"
@@ -95,6 +102,7 @@ export class Footer extends LitElement {
             target="_blank"
             class="hover:text-white transition-colors"
           ></a>
+      -->
         </div>
       </footer>
     `;
