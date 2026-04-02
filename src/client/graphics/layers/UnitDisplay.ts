@@ -29,6 +29,8 @@ const portIcon = assetUrl("images/PortIcon.svg");
 const samLauncherIcon = assetUrl("images/SamLauncherIconWhite.svg");
 const defensePostIcon = assetUrl("images/ShieldIconWhite.svg");
 
+const brunoIcon = assetUrl("images/BrunoIcon.png");
+
 @customElement("unit-display")
 export class UnitDisplay extends LitElement implements Layer {
   public game: GameView;
@@ -200,6 +202,13 @@ export class UnitDisplay extends LitElement implements Layer {
             UnitType.MIRV,
             "mirv",
             this.keybinds["buildMIRV"]?.key ?? "0",
+          )}
+          ${this.renderUnitItem(
+            brunoIcon,
+            null,
+            UnitType.Bruno,
+            "bruno",
+            this.keybinds["buildBRUNO"]?.key ?? "b",
           )}
         </div>
       </div>

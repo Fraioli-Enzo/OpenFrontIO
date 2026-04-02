@@ -309,6 +309,7 @@ export enum UnitType {
   MIRVWarhead = "MIRV Warhead",
   Train = "Train",
   Factory = "Factory",
+  Bruno = "Bruno",
 }
 
 export enum TrainType {
@@ -338,6 +339,7 @@ export const Structures = unitTypeGroup([
   UnitType.MissileSilo,
   UnitType.Port,
   UnitType.Factory,
+  UnitType.Bruno,
 ] as const);
 
 export const BuildMenus = unitTypeGroup([
@@ -406,6 +408,8 @@ export interface UnitParamsMap {
   [UnitType.SAMLauncher]: Record<string, never>;
 
   [UnitType.City]: Record<string, never>;
+
+  [UnitType.Bruno]: Record<string, never>;
 
   [UnitType.MIRV]: {
     targetTile?: number;

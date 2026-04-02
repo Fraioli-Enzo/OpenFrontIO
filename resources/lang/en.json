@@ -532,6 +532,7 @@
     "atom_bomb": "Atom Bomb",
     "hydrogen_bomb": "Hydrogen Bomb",
     "mirv": "MIRV",
+    "bruno":"Bruno",
     "factory": "Factory"
   },
   "user_setting": {
@@ -597,6 +598,8 @@
     "build_hydrogen_bomb_desc": "Build a Hydrogen Bomb under your cursor.",
     "build_mirv": "Build MIRV",
     "build_mirv_desc": "Build a MIRV under your cursor.",
+    "build_bruno": "Build Bruno",
+    "build_bruno_desc": "Build the big Bruno alien weapon",
     "menu_shortcuts": "Menu Shortcuts",
     "build_menu_modifier": "Build Menu Modifier",
     "build_menu_modifier_desc": "Hold this key while clicking to open the build menu.",
@@ -743,6 +746,7 @@
       "atom_bomb": "Small explosion",
       "hydrogen_bomb": "Large explosion",
       "mirv": "Huge explosion, only targets selected player",
+      "bruno":"Extraterrestrial weapon THE BRUNOOO",
       "missile_silo": "Used to launch nukes",
       "sam_launcher": "Defends against incoming nukes",
       "warship": "Captures trade ships, destroys ships and boats",
