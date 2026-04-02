@@ -323,6 +323,7 @@ export const Nukes = unitTypeGroup([
   UnitType.HydrogenBomb,
   UnitType.MIRVWarhead,
   UnitType.MIRV,
+  UnitType.Bruno,
 ] as const);
 
 export const BuildableAttacks = unitTypeGroup([
@@ -330,6 +331,7 @@ export const BuildableAttacks = unitTypeGroup([
   UnitType.HydrogenBomb,
   UnitType.MIRV,
   UnitType.Warship,
+  UnitType.Bruno,
 ] as const);
 
 export const Structures = unitTypeGroup([
@@ -339,7 +341,6 @@ export const Structures = unitTypeGroup([
   UnitType.MissileSilo,
   UnitType.Port,
   UnitType.Factory,
-  UnitType.Bruno,
 ] as const);
 
 export const BuildMenus = unitTypeGroup([

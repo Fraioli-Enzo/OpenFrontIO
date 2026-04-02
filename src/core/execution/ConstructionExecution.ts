@@ -104,6 +104,7 @@ export class ConstructionExecution implements Execution {
     switch (this.constructionType) {
       case UnitType.AtomBomb:
       case UnitType.HydrogenBomb:
+      case UnitType.Bruno:
         this.mg.addExecution(
           new NukeExecution(
             this.constructionType,

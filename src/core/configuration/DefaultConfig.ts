@@ -852,6 +852,8 @@ export class DefaultConfig implements Config {
         return { inner: 12, outer: 30 };
       case UnitType.HydrogenBomb:
         return { inner: 80, outer: 100 };
+      case UnitType.Bruno:
+        return { inner: 12, outer: 30 };
     }
     throw new Error(`Unknown nuke type: ${unitType}`);
   }

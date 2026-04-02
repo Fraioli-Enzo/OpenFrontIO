@@ -60,7 +60,8 @@ export class FxLayer implements Layer {
 
   onUnitEvent(unit: UnitView) {
     switch (unit.type()) {
-      case UnitType.AtomBomb: {
+      case UnitType.AtomBomb:
+      case UnitType.Bruno: {
         this.onNukeEvent(unit, 70);
         break;
       }

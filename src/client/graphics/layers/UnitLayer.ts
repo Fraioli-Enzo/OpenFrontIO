@@ -351,6 +351,7 @@ export class UnitLayer implements Layer {
       case UnitType.AtomBomb:
       case UnitType.HydrogenBomb:
       case UnitType.MIRV:
+      case UnitType.Bruno:
         this.handleNuke(unit);
         break;
     }
