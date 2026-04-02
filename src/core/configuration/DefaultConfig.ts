@@ -467,6 +467,11 @@ export class DefaultConfig implements Config {
           cost: () => 0n,
         };
         break;
+      case UnitType.Bruno:
+        info = {
+          cost: this.costWrapper(() => 200_000, UnitType.Bruno),
+        };
+        break;
       default:
         assertNever(type);
     }
