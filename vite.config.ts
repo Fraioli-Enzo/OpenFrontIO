@@ -146,6 +146,7 @@ export default defineConfig(({ mode }) => {
 
     server: {
       port: 9000,
+      host: true, // écoute sur 0.0.0.0 pour permettre les connexions LAN
       // Automatically open the browser when the server starts
       open: process.env.SKIP_BROWSER_OPEN !== "true",
       proxy: {
