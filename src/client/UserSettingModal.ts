@@ -27,6 +27,7 @@ const DefaultKeybinds: Record<string, string> = {
   buildAtomBomb: "Digit8",
   buildHydrogenBomb: "Digit9",
   buildMIRV: "Digit0",
+  buildBruno: "KeyB",
   attackRatioDown: "KeyT",
   attackRatioUp: "KeyY",
   boatAttack: "KeyB",

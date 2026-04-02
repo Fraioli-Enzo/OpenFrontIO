@@ -208,7 +208,7 @@ export class UnitDisplay extends LitElement implements Layer {
             null,
             UnitType.Bruno,
             "bruno",
-            this.keybinds["buildBRUNO"]?.key ?? "b",
+            this.keybinds["buildBruno"]?.key ?? "b",
           )}
         </div>
       </div>

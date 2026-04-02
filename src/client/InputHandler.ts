@@ -242,6 +242,7 @@ export class InputHandler {
       buildAtomBomb: "Digit8",
       buildHydrogenBomb: "Digit9",
       buildMIRV: "Digit0",
+      buildBruno: "KeyB",
       pauseGame: "KeyP",
       gameSpeedUp: "Period",
       gameSpeedDown: "Comma",
@@ -725,6 +726,7 @@ export class InputHandler {
       { key: "buildHydrogenBomb", type: UnitType.HydrogenBomb },
       { key: "buildWarship", type: UnitType.Warship },
       { key: "buildMIRV", type: UnitType.MIRV },
+      { key: "buildBruno", type: UnitType.Bruno },
     ];
     for (const { key, type } of buildKeybinds) {
       if (this.buildKeybindMatches(code, this.keybinds[key])) return type;
