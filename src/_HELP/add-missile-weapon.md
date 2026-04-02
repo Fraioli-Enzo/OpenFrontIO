@@ -280,6 +280,21 @@ ${this.renderUnitItem(
 "build_mon_arme_desc": "Description de l'arme"
 ```
 
+### Cercle de rayon au survol
+**Fichier :** `src/client/graphics/layers/StructureDrawingUtils.ts`
+
+Dans la méthode qui construit le cercle de rayon (switch sur `type`), ajouter le case avant le `default` :
+```ts
+case UnitType.MonArme:
+  radius = this.game.config().nukeMagnitudes(UnitType.MonArme).outer;
+  break;
+```
+
+Mettre à jour également la condition `isNuke` juste en dessous pour que le cercle passe en rouge/orange lors du ciblage d'un allié :
+```ts
+const isNuke = type === UnitType.AtomBomb || type === UnitType.HydrogenBomb || type === UnitType.MonArme;
+```
+
 ---
 
 ## Récapitulatif des fichiers modifiés
