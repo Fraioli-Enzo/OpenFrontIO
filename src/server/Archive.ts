@@ -15,35 +15,8 @@ const config = getServerConfigFromServer();
 const log = logger.child({ component: "Archive" });
 
 export async function archive(gameRecord: GameRecord) {
-  try {
-    const parsed = GameRecordSchema.safeParse(gameRecord);
-    if (!parsed.success) {
-      log.error(`invalid game record: ${z.prettifyError(parsed.error)}`, {
-        gameID: gameRecord.info.gameID,
-      });
-      return;
-    }
-    const url = `${config.jwtIssuer()}/game/${gameRecord.info.gameID}`;
-    const response = await fetch(url, {
-      method: "POST",
-      body: JSON.stringify(gameRecord, replacer),
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": config.apiKey(),
-      },
-    });
-    if (!response.ok) {
-      log.error(`error archiving game record: ${response.statusText}`, {
-        gameID: gameRecord.info.gameID,
-      });
-      return;
-    }
-  } catch (error) {
-    log.error(`error archiving game record: ${error}`, {
-      gameID: gameRecord.info.gameID,
-    });
-    return;
-  }
+  // LAN mode: skip archiving to external server
+  return;
 }
 
 export async function readGameRecord(

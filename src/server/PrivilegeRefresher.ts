@@ -39,6 +39,8 @@ export class PrivilegeRefresher {
   }
 
   private async loadPrivilegeChecker(): Promise<void> {
+    // LAN mode: skip external cosmetics/privilege fetch, use fail-open checker
+    return;
     this.log.info(`Loading privilege checker`);
     try {
       const fetchWithTimeout = async (url: string) => {

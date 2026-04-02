@@ -89,7 +89,7 @@ export function registerGamePreviewRoute(opts: {
     const lobby: GameInfo | null = game ? game.gameInfo() : null;
 
     try {
-      const publicInfo = await fetchPublicGameInfo(gameID); // Fetch from central API (DB/Auth)
+      const publicInfo = null; // LAN mode: skip external API lookup
 
       // If we have neither live lobby info nor archived public info, we can't show anything
       if (!lobby && !publicInfo) {

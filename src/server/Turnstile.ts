@@ -7,6 +7,9 @@ export async function verifyTurnstileToken(
   | { status: "rejected"; reason: string }
   | { status: "error"; reason: string }
 > {
+  // LAN mode: skip Cloudflare verification
+  return { status: "approved" };
+
   if (!turnstileToken) {
     return { status: "rejected", reason: "No turnstile token provided" };
   }
