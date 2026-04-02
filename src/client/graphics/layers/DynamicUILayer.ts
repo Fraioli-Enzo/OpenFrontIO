@@ -11,6 +11,7 @@ import { MoveWarshipIntentEvent } from "../../Transport";
 import { TransformHandler } from "../TransformHandler";
 import { MoveIndicatorUI } from "../ui/MoveIndicatorUI";
 import { NavalTarget } from "../ui/NavalTarget";
+import { BrunoMarker } from "../ui/BrunoMarker";
 import { NukeTelegraph } from "../ui/NukeTelegraph";
 import { TextIndicator } from "../ui/TextIndicator";
 import { UIElement } from "../ui/UIElement";
@@ -127,6 +128,9 @@ export class DynamicUILayer implements Layer {
     ) {
       const target = new NukeTelegraph(this.transformHandler, this.game, unit);
       this.uiElements.push(target);
+    }
+    if (this.createdThisTick(unit) && unit.type() === UnitType.Bruno) {
+      this.uiElements.push(new BrunoMarker(this.transformHandler, this.game, unit));
     }
   }
 

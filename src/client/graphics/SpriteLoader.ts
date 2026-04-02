@@ -97,7 +97,7 @@ function trainTypeToSpriteType(unit: UnitView): TrainTypeSprite {
   }
 }
 
-const getSpriteForUnit = (unit: UnitView): ImageBitmap | null => {
+export const getSpriteForUnit = (unit: UnitView): ImageBitmap | null => {
   const unitType = unit.type();
   if (unitType === UnitType.Train) {
     const trainType = trainTypeToSpriteType(unit);
