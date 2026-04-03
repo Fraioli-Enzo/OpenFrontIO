@@ -31,6 +31,7 @@ export class SAMRadiusLayer implements Layer {
   // track whether the stroke should be shown due to hover or due to an active build ghost
   private hoveredShow: boolean = false;
   private ghostShow: boolean = false;
+  private cityGhostMode: boolean = false;
   private visible: boolean = false;
   private samRanges: SAMRadius[] = [];
   private dashOffset = 0;
@@ -90,6 +91,14 @@ export class SAMRadiusLayer implements Layer {
       this.uiState.ghostStructure === UnitType.AtomBomb ||
       this.uiState.ghostStructure === UnitType.HydrogenBomb ||
       this.uiState.ghostStructure === UnitType.Bruno;
+
+    // city mode: show only own SAMs
+    const nextCityMode = this.uiState.ghostStructure === UnitType.City;
+    if (nextCityMode !== this.cityGhostMode) {
+      this.cityGhostMode = nextCityMode;
+      this.needsRedraw = true;
+    }
+
     this.updateVisibility();
   }
 
@@ -135,7 +144,10 @@ export class SAMRadiusLayer implements Layer {
     // Get all active SAM launchers
     const samLaunchers = this.game
       .units(UnitType.SAMLauncher)
-      .filter((unit) => unit.isActive());
+      .filter(
+        (unit) =>
+          unit.isActive() && (!this.cityGhostMode || unit.owner().isMe()),
+      );
 
     // Update our tracking set
     this.samLaunchers.clear();
