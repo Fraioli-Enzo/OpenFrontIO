@@ -43,7 +43,7 @@ export class SAMMissileExecution implements Execution {
       return;
     }
     // Mirv warheads are too fast, and mirv shouldn't be stopped ever
-    const nukesWhitelist = [UnitType.AtomBomb, UnitType.HydrogenBomb];
+    const nukesWhitelist = [UnitType.AtomBomb, UnitType.HydrogenBomb, UnitType.Bruno];
     if (
       !this.target.isActive() ||
       !this.ownerUnit.isActive() ||
