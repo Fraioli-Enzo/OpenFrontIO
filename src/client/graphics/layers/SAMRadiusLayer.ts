@@ -88,7 +88,8 @@ export class SAMRadiusLayer implements Layer {
       this.uiState.ghostStructure === UnitType.SAMLauncher ||
       this.uiState.ghostStructure === UnitType.City ||
       this.uiState.ghostStructure === UnitType.AtomBomb ||
-      this.uiState.ghostStructure === UnitType.HydrogenBomb;
+      this.uiState.ghostStructure === UnitType.HydrogenBomb ||
+      this.uiState.ghostStructure === UnitType.Bruno;
     this.updateVisibility();
   }
 

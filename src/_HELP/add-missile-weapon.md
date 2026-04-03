@@ -189,6 +189,40 @@ case UnitType.MonArme:
   break;
 ```
 
+### Zones SAM visibles à la sélection
+**Fichiers :** `src/client/graphics/layers/UnitDisplay.ts` et `src/client/graphics/layers/SAMRadiusLayer.ts`
+
+Pour que les cercles de couverture SAM s'affichent lorsque l'arme est survolée dans le menu ou sélectionnée (ghost), deux endroits à modifier :
+
+**`UnitDisplay.ts`** — dans le `@mouseenter` du menu de construction :
+```ts
+case UnitType.AtomBomb:
+case UnitType.HydrogenBomb:
+case UnitType.MonArme:  // ← ajouter ici
+  this.eventBus?.emit(
+    new ToggleStructureEvent([
+      UnitType.MissileSilo,
+      UnitType.SAMLauncher,
+    ]),
+  );
+  break;
+```
+
+**`SAMRadiusLayer.ts`** — dans la condition `ghostShow` :
+```ts
+this.ghostShow =
+  this.uiState.ghostStructure === UnitType.MissileSilo ||
+  this.uiState.ghostStructure === UnitType.SAMLauncher ||
+  this.uiState.ghostStructure === UnitType.City ||
+  this.uiState.ghostStructure === UnitType.AtomBomb ||
+  this.uiState.ghostStructure === UnitType.HydrogenBomb ||
+  this.uiState.ghostStructure === UnitType.MonArme;  // ← ajouter ici
+```
+
+Les cercles sont colorés : vert (allié), jaune (allié d'un allié), rouge (ennemi).
+
+---
+
 ### Explosion visuelle
 **Fichier :** `src/client/graphics/layers/FxLayer.ts`
 
@@ -315,7 +349,8 @@ const isNuke = type === UnitType.AtomBomb || type === UnitType.HydrogenBomb || t
 | `src/client/graphics/layers/DynamicUILayer.ts` | Indicateur d'approche |
 | `src/client/graphics/layers/NukeTrajectoryPreviewLayer.ts` | Aperçu de trajectoire |
 | `src/client/graphics/layers/StructureIconsLayer.ts` | Ghost, direction d'arc, warning allié |
-| `src/client/graphics/layers/UnitDisplay.ts` | Icône dans la barre de construction |
+| `src/client/graphics/layers/UnitDisplay.ts` | Icône dans la barre de construction + trigger zones SAM au hover |
+| `src/client/graphics/layers/SAMRadiusLayer.ts` | Affichage des cercles SAM en mode ghost |
 | `resources/lang/en.json` + `fr.json` | Traductions |
 | `resources/sprites/` | Sprite PNG en vol |
 | `resources/images/` | Icône PNG/SVG du menu |

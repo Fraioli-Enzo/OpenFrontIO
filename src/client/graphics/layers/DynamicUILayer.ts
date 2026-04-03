@@ -185,8 +185,11 @@ export class DynamicUILayer implements Layer {
 
   renderUIElements(context: CanvasRenderingContext2D, delta: number) {
     for (let i = this.uiElements.length - 1; i >= 0; i--) {
-      if (!this.uiElements[i].render(context, delta)) {
-        this.uiElements.splice(i, 1);
+      if (i >= this.uiElements.length) continue;
+      const el = this.uiElements[i];
+      if (!el.render(context, delta)) {
+        const idx = this.uiElements.indexOf(el);
+        if (idx !== -1) this.uiElements.splice(idx, 1);
       }
     }
   }
