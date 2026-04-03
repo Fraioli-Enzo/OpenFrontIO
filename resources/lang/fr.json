@@ -425,7 +425,8 @@
     "hydrogen_bomb": "Bombe à hydrogène",
     "mirv": "MIRV",
     "bruno":"Bruno",
-    "factory": "Usine"
+    "factory": "Usine",
+    "chloe": "Chloé"
   },
   "user_setting": {
     "title": "Paramètres",
@@ -626,6 +627,7 @@
       "hydrogen_bomb": "Grosse explosion",
       "mirv": "Énorme explosion, cible uniquement le joueur sélectionné",
       "bruno":"Arme extraterrestre LE BRUNOOO",
+      "chloe": "Structure de défense Chloé",
       "missile_silo": "Utilisé pour lancer des bombes nucléaires",
       "sam_launcher": "Protège contre les bombes nucléaires",
       "warship": "Capture les navires commerciaux, détruit les navires de guerre et les bateaux",

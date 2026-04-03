@@ -30,6 +30,7 @@ const samLauncherIcon = assetUrl("images/SamLauncherIconWhite.svg");
 const defensePostIcon = assetUrl("images/ShieldIconWhite.svg");
 
 const brunoIcon = assetUrl("images/BrunoIcon.png");
+const chloeIcon = assetUrl("images/chloe.png");
 
 @customElement("unit-display")
 export class UnitDisplay extends LitElement implements Layer {
@@ -45,6 +46,7 @@ export class UnitDisplay extends LitElement implements Layer {
   private _port = 0;
   private _defensePost = 0;
   private _samLauncher = 0;
+  private _chloe = 0;
   private allDisabled = false;
   private _hoveredUnit: PlayerBuildableUnitType | null = null;
 
@@ -109,6 +111,7 @@ export class UnitDisplay extends LitElement implements Layer {
     this._port = player.totalUnitLevels(UnitType.Port);
     this._defensePost = player.totalUnitLevels(UnitType.DefensePost);
     this._samLauncher = player.totalUnitLevels(UnitType.SAMLauncher);
+    this._chloe = player.totalUnitLevels(UnitType.Chloe);
     this._factories = player.totalUnitLevels(UnitType.Factory);
     this._warships = player.totalUnitLevels(UnitType.Warship);
     this.requestUpdate();
@@ -209,6 +212,13 @@ export class UnitDisplay extends LitElement implements Layer {
             UnitType.Bruno,
             "bruno",
             this.keybinds["buildBruno"]?.key ?? "b",
+          )}
+          ${this.renderUnitItem(
+            chloeIcon,
+            this._chloe,
+            UnitType.Chloe,
+            "chloe",
+            "⇧C",
           )}
         </div>
       </div>

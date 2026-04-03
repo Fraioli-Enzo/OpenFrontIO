@@ -503,6 +503,12 @@ export class InputHandler {
         this.eventBus.emit(new GameSpeedDownIntentEvent());
       }
 
+      // Shift-C to select Chloe defense structure
+      if (e.code === "KeyC" && e.shiftKey) {
+        e.preventDefault();
+        this.setGhostStructure(UnitType.Chloe);
+      }
+
       // Shift-D to toggle performance overlay
       if (e.code === "KeyD" && e.shiftKey) {
         e.preventDefault();
