@@ -484,6 +484,9 @@ export class SpriteFactory {
       case UnitType.Bruno:
         radius = this.game.config().nukeMagnitudes(UnitType.Bruno).outer;
         break;
+      case UnitType.Chloe:
+        radius = 100;
+        break;
       default:
         return null;
     }

@@ -475,7 +475,6 @@ export class DefaultConfig implements Config {
       case UnitType.Chloe:
         info = {
           cost: this.costWrapper(() => 500_000, UnitType.Chloe),
-          constructionDuration: this.instantBuild() ? 0 : 5 * 10,
         };
         break;
       default:

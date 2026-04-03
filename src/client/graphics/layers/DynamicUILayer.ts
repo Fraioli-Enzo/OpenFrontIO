@@ -12,6 +12,7 @@ import { TransformHandler } from "../TransformHandler";
 import { MoveIndicatorUI } from "../ui/MoveIndicatorUI";
 import { NavalTarget } from "../ui/NavalTarget";
 import { BrunoMarker } from "../ui/BrunoMarker";
+import { ChloeMarker } from "../ui/ChloeMarker";
 import { NukeTelegraph } from "../ui/NukeTelegraph";
 import { TextIndicator } from "../ui/TextIndicator";
 import { UIElement } from "../ui/UIElement";
@@ -114,6 +115,10 @@ export class DynamicUILayer implements Layer {
         this.onTransportShipEvent(unit);
         break;
       }
+      case UnitType.Chloe: {
+        this.onChloeEvent(unit);
+        break;
+      }
     }
   }
 
@@ -132,6 +137,30 @@ export class DynamicUILayer implements Layer {
     if (this.createdThisTick(unit) && unit.type() === UnitType.Bruno) {
       this.uiElements.push(new BrunoMarker(this.transformHandler, this.game, unit));
     }
+  }
+
+  onChloeEvent(unit: UnitView) {
+    if (!this.createdThisTick(unit)) return;
+    this.uiElements.push(
+      new ChloeMarker(
+        this.transformHandler,
+        this.game,
+        unit,
+        (cx, cy, radius) => {
+          // Remove all BrunoMarkers within the cleanup radius
+          for (let i = this.uiElements.length - 1; i >= 0; i--) {
+            const el = this.uiElements[i];
+            if (el instanceof BrunoMarker) {
+              const dx = el.x - cx;
+              const dy = el.y - cy;
+              if (Math.sqrt(dx * dx + dy * dy) <= radius) {
+                this.uiElements.splice(i, 1);
+              }
+            }
+          }
+        },
+      ),
+    );
   }
 
   onTransportShipEvent(unit: UnitView) {
